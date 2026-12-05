@@ -1,0 +1,1679 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#008069">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="WA Biolink Studio">
+  <title>WhatsApp Dating Biolink Generator — PWA Android App</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --wa-teal: #008069;
+      --wa-green: #25D366;
+      --wa-green-bright: #00D757;
+      --wa-emerald-light: #e7fce3;
+      --bg-page: #f0f2f5;
+      --bg-card: #ffffff;
+      --text-primary: #111b21;
+      --text-secondary: #54656f;
+      --border-light: #e9edef;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #eef2f6;
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+
+    /* Phone Frame Preview Styles */
+    .phone-preview-shell {
+      width: 100%;
+      max-width: 390px;
+      background-color: var(--bg-card);
+      border-radius: 32px;
+      box-shadow: 0 18px 45px rgba(17, 27, 33, 0.14), 0 0 0 8px #111b21;
+      overflow: hidden;
+      position: relative;
+      height: 720px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (max-width: 1023px) {
+      .phone-preview-shell {
+        max-width: 100%;
+        border-radius: 24px;
+        box-shadow: 0 10px 30px rgba(17, 27, 33, 0.1);
+        border: 1px solid #e2e8f0;
+        height: calc(100vh - 155px);
+        min-height: 540px;
+      }
+    }
+
+    .phone-scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      position: relative;
+      background-color: var(--bg-card);
+      padding-bottom: 84px;
+    }
+
+    .phone-scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      position: relative;
+      background-color: var(--bg-card);
+      padding-bottom: 92px;
+    }
+
+    /* WhatsApp Doodle Header Banner */
+    .wa-doodle-header {
+      position: relative;
+      height: 215px;
+      background-color: #efeae2;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: 1;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+    }
+
+    .nav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(4px);
+      text-decoration: none;
+    }
+
+    .profile-sheet {
+      position: relative;
+      background-color: var(--bg-card);
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      margin-top: -34px;
+      padding: 64px 18px 14px;
+      text-align: center;
+      z-index: 2;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .avatar-stage {
+      position: absolute;
+      top: -62px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 120px;
+      z-index: 20;
+    }
+
+    .thought-bubble {
+      position: absolute;
+      top: -44px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.3;
+      padding: 8px 16px;
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      white-space: nowrap;
+      z-index: 25;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .thought-bubble::before {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 34px;
+      width: 10px;
+      height: 10px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    }
+
+    .thought-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 30px;
+      width: 6px;
+      height: 6px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+    }
+
+    .avatar-link {
+      display: block;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      padding: 4px;
+      background: #ffffff;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16), 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .online-indicator {
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      width: 20px;
+      height: 20px;
+      background-color: var(--wa-green);
+      border: 3px solid #ffffff;
+      border-radius: 50%;
+    }
+
+    .profile-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.3px;
+    }
+
+    .profile-handle {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .active-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 9px;
+      padding: 4px 11px;
+      background-color: var(--wa-emerald-light);
+      color: var(--wa-teal);
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .action-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border-light);
+      background-color: #ffffff;
+      color: var(--wa-teal);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .wa-menu-list {
+      padding: 4px 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wa-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 12px 4px;
+      text-decoration: none;
+      color: var(--text-primary);
+      border-radius: 10px;
+    }
+
+    .menu-icon {
+      width: 24px;
+      text-align: center;
+      font-size: 17px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .menu-title {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .menu-subtitle {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    .media-section {
+      padding: 12px 18px 8px;
+      border-top: 1px solid var(--border-light);
+      margin-top: 4px;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .media-item {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      display: block;
+    }
+
+    .media-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .media-lock-badge {
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      background: rgba(17, 27, 33, 0.72);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .phone-floating-cta {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 10px 16px 16px;
+      background: linear-gradient(to top, #ffffff 82%, rgba(255, 255, 255, 0));
+      z-index: 30;
+    }
+
+    .btn-wa-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      background-color: var(--wa-green);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+    }
+
+    /* Tab transitions */
+    .tab-btn.active {
+      background-color: #008069;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 128, 105, 0.25);
+    }
+
+    /* Android Native App Shell & Material 3 Bottom Navigation */
+    @media (max-width: 1023px) {
+      body {
+        background-color: #f6f8fa;
+        padding-bottom: 76px;
+      }
+      .android-bottom-nav {
+        box-shadow: 0 -2px 14px rgba(15, 23, 42, 0.07);
+        padding-bottom: env(safe-area-inset-bottom, 6px);
+      }
+      .android-nav-item.active .nav-pill-bg {
+        background-color: #d3f8d2;
+        color: #008069;
+      }
+      .android-nav-item.active .nav-label {
+        color: #008069;
+        font-weight: 700;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Android Native App Bar -->
+  <header class="bg-[#008069] text-white sticky top-0 z-40 shadow-md">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0 flex-1">
+        <div class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center text-lg flex-shrink-0">
+          <i class="fa-brands fa-whatsapp"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">WA Biolink Studio</h1>
+            <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold uppercase bg-[#25D366] text-slate-950 rounded-full flex-shrink-0">PWA</span>
+          </div>
+          <p class="text-[11px] text-emerald-100 truncate">Generator Biolink Dating</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 flex-shrink-0">
+        <button type="button" id="installPwaBtn" onclick="triggerPwaInstall()" class="px-2.5 sm:px-3 py-1.5 text-xs font-bold text-[#008069] bg-white hover:bg-emerald-50 rounded-full shadow-sm transition flex items-center gap-1.5">
+          <i class="fa-brands fa-android text-[#25D366] text-sm"></i>
+          <span>Install</span>
+        </button>
+        <button type="button" onclick="resetToDefault()" title="Reset Pengaturan" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+          <i class="fa-solid fa-rotate-left text-xs"></i>
+        </button>
+        <button type="button" onclick="copyGeneratedCode()" class="hidden sm:flex px-3.5 py-1.5 text-xs font-semibold text-white bg-white/15 hover:bg-white/25 rounded-full transition items-center gap-1.5">
+          <i class="fa-regular fa-copy"></i>
+          <span>Salin HTML</span>
+        </button>
+        <button type="button" onclick="downloadGeneratedHTML()" class="w-8 h-8 sm:w-auto sm:h-auto sm:px-3.5 sm:py-1.5 text-xs font-bold text-slate-950 bg-[#25D366] hover:bg-[#20bd5a] rounded-full shadow-sm transition flex items-center justify-center gap-1.5" title="Download HTML">
+          <i class="fa-solid fa-download"></i>
+          <span class="hidden sm:inline">Download HTML</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Grid -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    
+    <!-- LEFT COLUMN: FULL CONFIGURATION PANEL -->
+    <section id="editorPane" class="lg:col-span-7 bg-white rounded-3xl lg:rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+      <!-- Desktop Category Tabs (Hidden on Mobile, replaced by Android Bottom Nav) -->
+      <div class="hidden lg:flex p-3 bg-slate-50 border-b border-slate-200 flex-wrap gap-1.5">
+        <button type="button" onclick="switchTab('profile')" id="tab-profile" class="tab-btn active px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200/60 transition flex items-center gap-1.5">
+          <i class="fa-regular fa-user"></i> Profil & Status
+        </button>
+        <button type="button" onclick="switchTab('links')" id="tab-links" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200/60 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-link"></i> Direct Link & Menu
+        </button>
+        <button type="button" onclick="switchTab('gallery')" id="tab-gallery" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200/60 transition flex items-center gap-1.5">
+          <i class="fa-regular fa-images"></i> Galeri 6 Foto
+        </button>
+        <button type="button" onclick="switchTab('appearance')" id="tab-appearance" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200/60 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Tampilan & Export
+        </button>
+      </div>
+
+      <!-- Mobile Section Title Header -->
+      <div class="lg:hidden px-4 py-3 bg-slate-50/90 border-b border-slate-200/80 flex items-center justify-between">
+        <span id="mobileSectionTitle" class="text-xs font-bold uppercase tracking-wider text-[#008069]">1. Pengaturan Profil & Status</span>
+        <span class="text-[11px] text-slate-400 flex items-center gap-1"><i class="fa-solid fa-cloud-check text-[#25D366]"></i> Tersimpan</span>
+      </div>
+
+      <!-- Form Controls Container -->
+      <div class="p-4 sm:p-6 space-y-5 lg:max-h-[720px] lg:overflow-y-auto">
+        
+        <!-- TAB 1: PROFIL & STATUS -->
+        <div id="panel-profile" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Lengkap & Usia</label>
+              <input type="text" id="cfg-name" oninput="updateConfig()" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#008069] focus:border-[#008069] outline-none" placeholder="Alya Putri, 23">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Username (@handle)</label>
+              <input type="text" id="cfg-handle" oninput="updateConfig()" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#008069] focus:border-[#008069] outline-none" placeholder="@alyaputri.id">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Teks Gelembung Status (Thought Bubble)</label>
+              <input type="text" id="cfg-bubble" oninput="updateConfig()" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#008069] focus:border-[#008069] outline-none" placeholder="Looking for a coffee date ☕✨">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Status Online & Jarak</label>
+              <input type="text" id="cfg-distance" oninput="updateConfig()" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#008069] focus:border-[#008069] outline-none" placeholder="Active now • 2.4 km away">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">URL Foto Profil Utama</label>
+            <input type="url" id="cfg-avatar" oninput="updateConfig()" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#008069] focus:border-[#008069] outline-none" placeholder="https://...">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <label class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 cursor-pointer">
+              <div>
+                <span class="block text-xs font-bold text-slate-800">Badge Centang Hijau Starburst</span>
+                <span class="text-[11px] text-slate-500">Tampilkan lencana terverifikasi hijau</span>
+              </div>
+              <input type="checkbox" id="cfg-verified" onchange="updateConfig()" class="w-5 h-5 accent-[#008069] rounded cursor-pointer">
+            </label>
+
+            <label class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 cursor-pointer">
+              <div>
+                <span class="block text-xs font-bold text-slate-800">Titik Indikator Online</span>
+                <span class="text-[11px] text-slate-500">Titik hijau aktif di pojok foto profil</span>
+              </div>
+              <input type="checkbox" id="cfg-onlineDot" onchange="updateConfig()" class="w-5 h-5 accent-[#008069] rounded cursor-pointer">
+            </label>
+          </div>
+        </div>
+
+        <!-- TAB 2: DIRECT LINK & MENU -->
+        <div id="panel-links" class="hidden space-y-5">
+          <div class="p-4 rounded-xl bg-[#e7fce3]/60 border border-[#25D366]/30 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-[#008069] uppercase tracking-wider">Pengaturan Tujuan Direct Link</span>
+              <select id="cfg-linkMode" onchange="updateConfig()" class="text-xs font-semibold bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 outline-none">
+                <option value="wa">Nomor WhatsApp (wa.me)</option>
+                <option value="custom">Custom Offer / Smartlink URL</option>
+              </select>
+            </div>
+
+            <div id="waModeFields" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor WhatsApp (Kode Negara)</label>
+                <input type="text" id="cfg-waNumber" oninput="updateConfig()" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl outline-none" placeholder="6281234567890">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Pesan Otomatis (Prefilled Chat)</label>
+                <input type="text" id="cfg-waMessage" oninput="updateConfig()" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl outline-none" placeholder="Hi Alya, I'd love to chat!">
+              </div>
+            </div>
+
+            <div id="customModeFields" class="hidden">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">URL Direct Link / Offer / Landing Page</label>
+              <input type="url" id="cfg-customUrl" oninput="updateConfig()" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl outline-none" placeholder="https://example.com/offer">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Teks Tombol Utama Melayang (Bawah)</label>
+              <input type="text" id="cfg-ctaText" oninput="updateConfig()" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl outline-none" placeholder="Message on WhatsApp">
+            </div>
+          </div>
+
+          <!-- Quick Action Buttons Direct Links -->
+          <div class="space-y-3">
+            <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Direct Link Tombol Cepat (Message, Audio, Video)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60 space-y-1.5">
+                <label class="block text-xs font-bold text-slate-700"><i class="fa-regular fa-comment-dots text-[#008069] mr-1"></i> Tombol Message</label>
+                <input type="url" id="cfg-qaLink0" oninput="updateConfig()" class="w-full px-2.5 py-1.5 text-xs bg-white border border-[#25D366]/60 rounded-lg outline-none focus:border-[#008069]" placeholder="URL Message (Opsional)">
+              </div>
+              <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60 space-y-1.5">
+                <label class="block text-xs font-bold text-slate-700"><i class="fa-solid fa-phone text-[#008069] mr-1"></i> Tombol Audio</label>
+                <input type="url" id="cfg-qaLink1" oninput="updateConfig()" class="w-full px-2.5 py-1.5 text-xs bg-white border border-[#25D366]/60 rounded-lg outline-none focus:border-[#008069]" placeholder="URL Audio (Opsional)">
+              </div>
+              <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60 space-y-1.5">
+                <label class="block text-xs font-bold text-slate-700"><i class="fa-solid fa-video text-[#008069] mr-1"></i> Tombol Video</label>
+                <input type="url" id="cfg-qaLink2" oninput="updateConfig()" class="w-full px-2.5 py-1.5 text-xs bg-white border border-[#25D366]/60 rounded-lg outline-none focus:border-[#008069]" placeholder="URL Video (Opsional)">
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 Menu Rows Editor -->
+          <div class="space-y-3">
+            <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Daftar Menu Profil (Gaya WhatsApp)</h3>
+            <div id="menuInputsContainer" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: GALERI 6 FOTO -->
+        <div id="panel-gallery" class="hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-slate-800">Galeri 6 Foto (Direct Link Individual)</h3>
+              <p class="text-xs text-slate-500">Atur URL foto & link tujuan masing-masing foto saat diklik pengunjung (kosongkan link jika ingin ikut link utama).</p>
+            </div>
+            <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input type="checkbox" id="cfg-blurLast" onchange="updateConfig()" class="w-4 h-4 accent-[#008069]">
+              <span>Blur Foto ke-6 (Private)</span>
+            </label>
+          </div>
+
+          <div id="galleryInputsContainer" class="grid grid-cols-1 gap-3"></div>
+        </div>
+
+        <!-- TAB 4: TAMPILAN & SEO -->
+        <div id="panel-appearance" class="hidden space-y-4">
+          <!-- PWA Android App Box -->
+          <div class="p-4 rounded-xl bg-slate-900 text-white space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-[#25D366]/20 text-[#25D366] flex items-center justify-center text-lg">
+                  <i class="fa-brands fa-android"></i>
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-white">Mode Aplikasi Android (PWA)</h4>
+                  <p class="text-[11px] text-slate-400">Halaman hasil ekspor bisa diinstal ke Home Screen Android (Fullscreen tanpa address bar)</p>
+                </div>
+              </div>
+              <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                <input type="checkbox" id="cfg-enablePwa" onchange="updateConfig()" class="w-4 h-4 accent-[#25D366]">
+                <span>Aktif</span>
+              </label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div>
+                <label class="block text-[11px] font-medium text-slate-300 mb-1">Nama Aplikasi di Home Screen</label>
+                <input type="text" id="cfg-pwaAppName" oninput="updateConfig()" class="w-full px-3 py-2 text-xs bg-slate-800 border border-slate-700 text-white rounded-lg outline-none focus:border-[#25D366]" placeholder="Alya Chat">
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-slate-300 mb-1">Warna Status Bar Android</label>
+                <input type="color" id="cfg-pwaThemeColor" oninput="updateConfig()" class="w-full h-8 bg-slate-800 border border-slate-700 rounded-lg cursor-pointer">
+              </div>
+            </div>
+            <div class="text-[11px] text-emerald-300 bg-emerald-950/60 border border-emerald-800/50 rounded-lg p-2.5 flex items-start gap-2">
+              <i class="fa-solid fa-circle-info mt-0.5"></i>
+        <!-- TAB 4: TAMPILAN & EXPORT -->
+        <div id="panel-appearance" class="hidden space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">URL Gambar Background Header (Doodle Wallpaper)</label>
+            <input type="url" id="cfg-bgWallpaper" oninput="updateConfig()" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl outline-none">
+            <div class="flex flex-wrap gap-2 mt-2">
+              <button type="button" onclick="setWallpaperPreset('https://i.pinimg.com/736x/8c/98/99/8c98994518b575bfd8c949e91d20548b.jpg')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-medium">Default WA Doodle</button>
+              <button type="button" onclick="setWallpaperPreset('https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=800&q=80')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-medium">Soft Gradient</button>
+              <button type="button" onclick="setWallpaperPreset('https://images.unsplash.com/photo-1579546929518-9e396f3cc809?auto=format&fit=crop&w=800&q=80')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-medium">Pastel Mesh</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Judul Halaman Browser (Page Title)</label>
+              <input type="text" id="cfg-pageTitle" oninput="updateConfig()" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Bahasa Label Tombol Cepat</label>
+              <select id="cfg-langPreset" onchange="applyLanguagePreset()" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white outline-none">
+                <option value="en">English (International Standard)</option>
+                <option value="id">Bahasa Indonesia</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Raw HTML Output Box -->
+          <div class="pt-2 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-slate-700">Kode HTML Biolink Siap Pakai</label>
+              <button type="button" onclick="copyGeneratedCode()" class="text-xs font-semibold text-[#008069] hover:underline">Salin Semua Kode</button>
+            </div>
+            <textarea id="generatedCodeOutput" readonly rows="7" class="w-full p-3 text-xs font-mono bg-slate-900 text-emerald-300 rounded-2xl border border-slate-700 outline-none"></textarea>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <button type="button" onclick="copyGeneratedCode()" class="py-3 px-4 rounded-2xl bg-[#e7fce3] text-[#008069] font-bold text-xs flex items-center justify-center gap-2 active:scale-95 transition">
+                <i class="fa-regular fa-copy"></i> Salin Kode HTML
+              </button>
+              <button type="button" onclick="downloadGeneratedHTML()" class="py-3 px-4 rounded-2xl bg-[#25D366] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm active:scale-95 transition">
+                <i class="fa-solid fa-download"></i> Unduh File .HTML
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: LIVE INTERACTIVE PHONE PREVIEW -->
+    <section id="previewPane" class="hidden lg:flex lg:col-span-5 flex-col items-center justify-center pb-2">
+      <div class="phone-preview-shell">
+        <div class="phone-scroll-area">
+          <div class="wa-doodle-header" id="prev-headerBg">
+            <div class="header-nav">
+              <a href="#" id="prev-backLink" target="_blank" class="nav-btn"><i class="fa-solid fa-arrow-left"></i></a>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="showToast('QR & Share link tested!')" class="nav-btn"><i class="fa-solid fa-qrcode"></i></button>
+                <a href="#" id="prev-editLink" target="_blank" class="nav-btn"><i class="fa-regular fa-pen-to-square"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- White Curved Sheet -->
+          <div class="profile-sheet">
+            <div class="avatar-stage">
+              <div class="thought-bubble" id="prev-bubble">Looking for a coffee date ☕✨</div>
+              <a href="#" id="prev-avatarLink" target="_blank" class="avatar-link">
+                <img id="prev-avatarImg" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80" alt="Profile" class="avatar-img">
+              </a>
+              <span class="online-indicator" id="prev-onlineDot"></span>
+            </div>
+
+            <div class="profile-title-row">
+              <span id="prev-name">Alya Putri, 23</span>
+              <span id="prev-verifiedBadge" class="inline-flex items-center">
+                <svg viewBox="0 0 100 100" width="21" height="21" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <filter id="prevCheckShadow" x="-20%" y="-20%" width="140%" height="140%">
+                      <feDropShadow dx="1.5" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.28"/>
+                    </filter>
+                  </defs>
+                  <polygon points="50,4 61.8,14.8 77.1,12.8 81.4,27.5 93.8,35.8 88.6,50 93.8,64.2 81.4,72.5 77.1,87.2 61.8,85.2 50,96 38.2,85.2 22.9,87.2 18.6,72.5 6.2,64.2 11.4,50 6.2,35.8 18.6,27.5 22.9,12.8 38.2,14.8" fill="#00D757"/>
+                  <path d="M29 51 L43 65 L72 36" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter" filter="url(#prevCheckShadow)"/>
+                </svg>
+              </span>
+            </div>
+
+            <div class="profile-handle" id="prev-handle">@alyaputri.id</div>
+
+            <div class="active-pill">
+              <i class="fa-solid fa-circle" style="font-size: 6px;"></i>
+              <span id="prev-distance">Active now • 2.4 km away</span>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+              <a href="#" id="prev-qa1" target="_blank" class="action-pill">
+                <i class="fa-regular fa-comment-dots"></i>
+                <span id="prev-qa1-label">Message</span>
+              </a>
+              <a href="#" id="prev-qa2" target="_blank" class="action-pill">
+                <i class="fa-solid fa-phone"></i>
+                <span id="prev-qa2-label">Audio</span>
+              </a>
+              <a href="#" id="prev-qa3" target="_blank" class="action-pill">
+                <i class="fa-solid fa-video"></i>
+                <span id="prev-qa3-label">Video</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Menu List -->
+          <div class="wa-menu-list" id="prev-menuList"></div>
+
+          <!-- Media Grid -->
+          <div class="media-section">
+            <div class="flex justify-between items-center text-xs font-semibold text-slate-500 mb-2.5">
+              <span id="prev-mediaLabel">Media, links, and docs</span>
+              <span class="text-[#008069]" id="prev-mediaCount">6 photos <i class="fa-solid fa-chevron-right text-[9px]"></i></span>
+            </div>
+            <div class="media-grid" id="prev-mediaGrid"></div>
+          </div>
+        </div>
+
+        <!-- Floating Bottom CTA inside Phone -->
+        <div class="phone-floating-cta">
+          <a href="#" id="prev-ctaBtn" target="_blank" class="btn-wa-primary">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span id="prev-ctaText">Message on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Android Material 3 Bottom Navigation Bar (Mobile / PWA App View) -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200/90 z-40 android-bottom-nav">
+    <div class="grid grid-cols-5 h-16 max-w-lg mx-auto">
+      <button type="button" onclick="androidNav('profile')" id="bnav-profile" class="android-nav-item active flex flex-col items-center justify-center gap-1 text-slate-500">
+        <span class="nav-pill-bg w-12 h-7 rounded-full flex items-center justify-center text-sm transition-colors">
+          <i class="fa-regular fa-user"></i>
+        </span>
+        <span class="nav-label text-[10px] font-medium">Profil</span>
+      </button>
+      <button type="button" onclick="androidNav('links')" id="bnav-links" class="android-nav-item flex flex-col items-center justify-center gap-1 text-slate-500">
+        <span class="nav-pill-bg w-12 h-7 rounded-full flex items-center justify-center text-sm transition-colors">
+          <i class="fa-solid fa-link"></i>
+        </span>
+        <span class="nav-label text-[10px] font-medium">Link</span>
+      </button>
+      <button type="button" onclick="androidNav('gallery')" id="bnav-gallery" class="android-nav-item flex flex-col items-center justify-center gap-1 text-slate-500">
+        <span class="nav-pill-bg w-12 h-7 rounded-full flex items-center justify-center text-sm transition-colors">
+          <i class="fa-regular fa-images"></i>
+        </span>
+        <span class="nav-label text-[10px] font-medium">Galeri</span>
+      </button>
+      <button type="button" onclick="androidNav('appearance')" id="bnav-appearance" class="android-nav-item flex flex-col items-center justify-center gap-1 text-slate-500">
+        <span class="nav-pill-bg w-12 h-7 rounded-full flex items-center justify-center text-sm transition-colors">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </span>
+        <span class="nav-label text-[10px] font-medium">Export</span>
+      </button>
+      <button type="button" onclick="androidNav('preview')" id="bnav-preview" class="android-nav-item flex flex-col items-center justify-center gap-1 text-slate-500">
+        <span class="nav-pill-bg w-12 h-7 rounded-full flex items-center justify-center text-sm transition-colors">
+          <i class="fa-solid fa-mobile-screen-button"></i>
+        </span>
+        <span class="nav-label text-[10px] font-medium">Preview</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2">
+    <i class="fa-solid fa-circle-check text-[#25D366]"></i>
+    <span id="toastMsg">Berhasil disalin!</span>
+  </div>
+
+  <script>
+    const defaultState = {
+      name: "Alya Putri, 23",
+      handle: "@alyaputri.id",
+      bubble: "Looking for a coffee date ☕✨",
+      distance: "Active now • 2.4 km away",
+      avatar: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80",
+      verified: true,
+      onlineDot: true,
+      linkMode: "wa",
+      waNumber: "6281234567890",
+      waMessage: "Hi Alya, I saw your profile and would love to chat!",
+      customUrl: "https://example.com/dating-offer",
+      ctaText: "Message on WhatsApp",
+      qa1Label: "Message",
+      qa2Label: "Audio",
+      qa3Label: "Video",
+      qaLinks: ["", "", ""],
+      menus: [
+        { icon: "fa-regular fa-gem", title: "VIP Membership", sub: "Explore exclusive dating perks & priority chat", url: "" },
+        { icon: "fa-solid fa-heart", title: "Dating Preferences", sub: "Coffee dates, weekend trips & meaningful talks", url: "" },
+        { icon: "fa-solid fa-key", title: "Private Access", sub: "Unlock private gallery & personal number", url: "" },
+        { icon: "fa-solid fa-lock", title: "End-to-End Privacy", sub: "Discreet conversations & verified profile", url: "" },
+        { icon: "fa-regular fa-address-book", title: "Social Directory", sub: "Instagram, Telegram & wishlist links", url: "" }
+      ],
+      gallery: [
+        { img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80", url: "" },
+        { img: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80", url: "" },
+        { img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80", url: "" },
+        { img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80", url: "" },
+        { img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80", url: "" },
+        { img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80", url: "" }
+      ],
+      blurLast: true,
+      bgWallpaper: "https://i.pinimg.com/736x/8c/98/99/8c98994518b575bfd8c949e91d20548b.jpg",
+      pageTitle: "Alya Putri — WhatsApp Profile",
+      langPreset: "en"
+    };
+
+    let state = JSON.parse(JSON.stringify(defaultState));
+
+    function getTargetUrl() {
+      if (state.linkMode === "custom") {
+        return state.customUrl.trim() || "#";
+      }
+      const cleanNum = (state.waNumber || "").replace(/[^0-9]/g, "");
+      const msg = encodeURIComponent(state.waMessage || "");
+      return `https://wa.me/${cleanNum}${msg ? "?text=" + msg : ""}`;
+    }
+
+    function resolveItemUrl(customItemUrl) {
+      const trimmed = (customItemUrl || "").trim();
+      return trimmed ? trimmed : getTargetUrl();
+    }
+
+    function syncInputsFromState() {
+      document.getElementById("cfg-name").value = state.name;
+      document.getElementById("cfg-handle").value = state.handle;
+      document.getElementById("cfg-bubble").value = state.bubble;
+      document.getElementById("cfg-distance").value = state.distance;
+      document.getElementById("cfg-avatar").value = state.avatar;
+      document.getElementById("cfg-verified").checked = state.verified;
+      document.getElementById("cfg-onlineDot").checked = state.onlineDot;
+
+      document.getElementById("cfg-linkMode").value = state.linkMode;
+      document.getElementById("cfg-waNumber").value = state.waNumber;
+      document.getElementById("cfg-waMessage").value = state.waMessage;
+      document.getElementById("cfg-customUrl").value = state.customUrl;
+      document.getElementById("cfg-ctaText").value = state.ctaText;
+      document.getElementById("cfg-qaLink0").value = (state.qaLinks && state.qaLinks[0]) || "";
+      document.getElementById("cfg-qaLink1").value = (state.qaLinks && state.qaLinks[1]) || "";
+      document.getElementById("cfg-qaLink2").value = (state.qaLinks && state.qaLinks[2]) || "";
+
+      document.getElementById("cfg-blurLast").checked = state.blurLast;
+      document.getElementById("cfg-bgWallpaper").value = state.bgWallpaper;
+      document.getElementById("cfg-pageTitle").value = state.pageTitle;
+      document.getElementById("cfg-langPreset").value = state.langPreset;
+
+      toggleLinkModeVisibility();
+      renderMenuInputs();
+      renderGalleryInputs();
+    }
+
+    function renderMenuInputs() {
+      const container = document.getElementById("menuInputsContainer");
+      container.innerHTML = state.menus.map((m, idx) => `
+        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+          <div class="grid grid-cols-12 gap-2 items-center">
+            <div class="col-span-4 sm:col-span-3">
+              <select onchange="updateMenuField(${idx}, 'icon', this.value)" class="w-full px-2 py-1.5 text-xs bg-white border border-slate-300 rounded-lg outline-none">
+                <option value="fa-regular fa-gem" ${m.icon === 'fa-regular fa-gem' ? 'selected' : ''}>💎 Diamond</option>
+                <option value="fa-solid fa-heart" ${m.icon === 'fa-solid fa-heart' ? 'selected' : ''}>❤️ Heart</option>
+                <option value="fa-solid fa-key" ${m.icon === 'fa-solid fa-key' ? 'selected' : ''}>🔑 Key</option>
+                <option value="fa-solid fa-lock" ${m.icon === 'fa-solid fa-lock' ? 'selected' : ''}>🔒 Lock</option>
+                <option value="fa-regular fa-address-book" ${m.icon === 'fa-regular fa-address-book' ? 'selected' : ''}>📒 Directory</option>
+                <option value="fa-brands fa-instagram" ${m.icon === 'fa-brands fa-instagram' ? 'selected' : ''}>📸 Instagram</option>
+                <option value="fa-solid fa-gift" ${m.icon === 'fa-solid fa-gift' ? 'selected' : ''}>🎁 Gift</option>
+              </select>
+            </div>
+            <div class="col-span-8 sm:col-span-4">
+              <input type="text" value="${escapeHtml(m.title)}" oninput="updateMenuField(${idx}, 'title', this.value)" class="w-full px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg outline-none" placeholder="Judul Menu">
+            </div>
+            <div class="col-span-12 sm:col-span-5">
+              <input type="text" value="${escapeHtml(m.sub)}" oninput="updateMenuField(${idx}, 'sub', this.value)" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg outline-none" placeholder="Deskripsi Singkat">
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-link text-[11px] text-[#008069] pl-1"></i>
+            <input type="url" value="${escapeHtml(m.url || '')}" oninput="updateMenuField(${idx}, 'url', this.value)" class="w-full px-2.5 py-1.5 text-xs bg-white border border-[#25D366]/60 rounded-lg outline-none focus:border-[#008069]" placeholder="URL Direct Link Menu #${idx + 1} (kosongkan jika ikut link utama)">
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderGalleryInputs() {
+      const container = document.getElementById("galleryInputsContainer");
+      container.innerHTML = state.gallery.map((item, idx) => `
+        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start gap-3">
+          <img src="${escapeHtml(item.img)}" onerror="this.src='https://placehold.co/100x100/e2e8f0/64748b?text=Foto+${idx+1}'" class="w-14 h-14 rounded-lg object-cover border border-slate-300 flex-shrink-0 mt-1">
+          <div class="flex-1 min-w-0 space-y-2">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Foto #${idx + 1} ${idx === 5 ? '(Slot Private)' : ''} — URL Gambar</label>
+              <input type="url" value="${escapeHtml(item.img)}" oninput="updateGalleryField(${idx}, 'img', this.value)" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg outline-none" placeholder="https://...">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-[#008069] mb-0.5"><i class="fa-solid fa-link mr-1"></i>URL Direct Link Tujuan Foto #${idx + 1}</label>
+              <input type="url" value="${escapeHtml(item.url || '')}" oninput="updateGalleryField(${idx}, 'url', this.value)" class="w-full px-2.5 py-1.5 text-xs bg-white border border-[#25D366]/60 rounded-lg outline-none focus:border-[#008069]" placeholder="https://... (kosongkan jika ikut link utama)">
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateMenuField(idx, field, value) {
+      state.menus[idx][field] = value;
+      saveStateToStorage();
+      renderPreviewAndCode();
+    }
+
+    function updateGalleryField(idx, field, value) {
+      state.gallery[idx][field] = value;
+      if (field === "img") renderGalleryInputs();
+      saveStateToStorage();
+      renderPreviewAndCode();
+    }
+
+    function toggleLinkModeVisibility() {
+      const isCustom = state.linkMode === "custom";
+      document.getElementById("waModeFields").classList.toggle("hidden", isCustom);
+      document.getElementById("customModeFields").classList.toggle("hidden", !isCustom);
+    }
+
+    function setWallpaperPreset(url) {
+      state.bgWallpaper = url;
+      document.getElementById("cfg-bgWallpaper").value = url;
+      saveStateToStorage();
+      renderPreviewAndCode();
+    }
+
+    function applyLanguagePreset() {
+      const lang = document.getElementById("cfg-langPreset").value;
+      state.langPreset = lang;
+      if (lang === "id") {
+        state.qa1Label = "Pesan";
+        state.qa2Label = "Suara";
+        state.qa3Label = "Video";
+        state.ctaText = "Chat Sekarang di WhatsApp";
+      } else {
+        state.qa1Label = "Message";
+        state.qa2Label = "Audio";
+        state.qa3Label = "Video";
+        state.ctaText = "Message on WhatsApp";
+      }
+      document.getElementById("cfg-ctaText").value = state.ctaText;
+      saveStateToStorage();
+      renderPreviewAndCode();
+    }
+
+    function updateConfig() {
+      state.name = document.getElementById("cfg-name").value;
+      state.handle = document.getElementById("cfg-handle").value;
+      state.bubble = document.getElementById("cfg-bubble").value;
+      state.distance = document.getElementById("cfg-distance").value;
+      state.avatar = document.getElementById("cfg-avatar").value;
+      state.verified = document.getElementById("cfg-verified").checked;
+      state.onlineDot = document.getElementById("cfg-onlineDot").checked;
+
+      state.linkMode = document.getElementById("cfg-linkMode").value;
+      state.waNumber = document.getElementById("cfg-waNumber").value;
+      state.waMessage = document.getElementById("cfg-waMessage").value;
+      state.customUrl = document.getElementById("cfg-customUrl").value;
+      state.ctaText = document.getElementById("cfg-ctaText").value;
+      state.qaLinks = [
+        document.getElementById("cfg-qaLink0").value,
+        document.getElementById("cfg-qaLink1").value,
+        document.getElementById("cfg-qaLink2").value
+      ];
+
+      state.blurLast = document.getElementById("cfg-blurLast").checked;
+      state.bgWallpaper = document.getElementById("cfg-bgWallpaper").value;
+      state.pageTitle = document.getElementById("cfg-pageTitle").value;
+
+      toggleLinkModeVisibility();
+      saveStateToStorage();
+      renderPreviewAndCode();
+    }
+
+    function renderPreviewAndCode() {
+      const targetUrl = getTargetUrl();
+
+      // Update Live Phone Preview
+      document.getElementById("prev-headerBg").style.backgroundImage = `url('${state.bgWallpaper}')`;
+      document.getElementById("prev-backLink").href = targetUrl;
+      document.getElementById("prev-editLink").href = targetUrl;
+      document.getElementById("prev-avatarLink").href = targetUrl;
+      document.getElementById("prev-avatarImg").src = state.avatar || "https://placehold.co/300x300/e2e8f0/64748b?text=Photo";
+
+      const bubbleEl = document.getElementById("prev-bubble");
+      bubbleEl.textContent = state.bubble;
+      bubbleEl.style.display = state.bubble.trim() ? "block" : "none";
+
+      document.getElementById("prev-onlineDot").style.display = state.onlineDot ? "block" : "none";
+      document.getElementById("prev-name").textContent = state.name;
+      document.getElementById("prev-verifiedBadge").style.display = state.verified ? "inline-flex" : "none";
+      document.getElementById("prev-handle").textContent = state.handle;
+      document.getElementById("prev-distance").textContent = state.distance;
+
+      const qaUrl0 = resolveItemUrl(state.qaLinks && state.qaLinks[0]);
+      const qaUrl1 = resolveItemUrl(state.qaLinks && state.qaLinks[1]);
+      const qaUrl2 = resolveItemUrl(state.qaLinks && state.qaLinks[2]);
+
+      document.getElementById("prev-qa1").href = qaUrl0;
+      document.getElementById("prev-qa2").href = qaUrl1;
+      document.getElementById("prev-qa3").href = qaUrl2;
+      document.getElementById("prev-qa1-label").textContent = state.qa1Label;
+      document.getElementById("prev-qa2-label").textContent = state.qa2Label;
+      document.getElementById("prev-qa3-label").textContent = state.qa3Label;
+
+      document.getElementById("prev-ctaBtn").href = targetUrl;
+      document.getElementById("prev-ctaText").textContent = state.ctaText;
+
+      document.getElementById("prev-mediaLabel").textContent = state.langPreset === "id" ? "Media, tautan, dan dokumen" : "Media, links, and docs";
+      document.getElementById("prev-mediaCount").innerHTML = `${state.langPreset === "id" ? "6 foto" : "6 photos"} <i class="fa-solid fa-chevron-right text-[9px]"></i>`;
+
+      // Render Menu Items in Preview
+      document.getElementById("prev-menuList").innerHTML = state.menus.map(m => {
+        const menuUrl = resolveItemUrl(m.url);
+        return `
+        <a href="${escapeHtml(menuUrl)}" target="_blank" class="wa-menu-item hover:bg-slate-50 transition">
+          <i class="${escapeHtml(m.icon)} menu-icon"></i>
+          <div>
+            <div class="menu-title">${escapeHtml(m.title)}</div>
+            <div class="menu-subtitle">${escapeHtml(m.sub)}</div>
+          </div>
+        </a>
+      `;
+      }).join("");
+
+      // Render Gallery in Preview
+      document.getElementById("prev-mediaGrid").innerHTML = state.gallery.map((item, idx) => {
+        const isLastBlurred = idx === 5 && state.blurLast;
+        const itemUrl = resolveItemUrl(item.url);
+        return `
+          <a href="${escapeHtml(itemUrl)}" target="_blank" class="media-item">
+            <img src="${escapeHtml(item.img)}" alt="Photo ${idx + 1}" style="${isLastBlurred ? 'filter: blur(3px); transform: scale(1.06);' : ''}">
+            ${isLastBlurred ? `<span class="media-lock-badge"><i class="fa-solid fa-lock"></i> ${state.langPreset === 'id' ? 'Privat' : 'Private'}</span>` : ''}
+          </a>
+        `;
+      }).join("");
+
+      // Update Raw HTML Output (Clean Standalone Biolink without PWA)
+      document.getElementById("generatedCodeOutput").value = buildStandaloneHTML(targetUrl);
+    }
+
+    function buildStandaloneHTML(targetUrl) {
+      const verifiedSvg = state.verified ? `
+        <span class="verified-badge" title="Verified Account">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="checkShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="1.5" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.28"/>
+              </filter>
+            </defs>
+            <polygon points="50,4 61.8,14.8 77.1,12.8 81.4,27.5 93.8,35.8 88.6,50 93.8,64.2 81.4,72.5 77.1,87.2 61.8,85.2 50,96 38.2,85.2 22.9,87.2 18.6,72.5 6.2,64.2 11.4,50 6.2,35.8 18.6,27.5 22.9,12.8 38.2,14.8" fill="#00D757"/>
+            <path d="M29 51 L43 65 L72 36" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter" filter="url(#checkShadow)"/>
+          </svg>
+        </span>` : "";
+
+      const menusHtml = state.menus.map(m => {
+        const menuUrl = resolveItemUrl(m.url);
+        return `
+      <a href="${escapeHtml(menuUrl)}" target="_blank" class="wa-menu-item">
+        <i class="${escapeHtml(m.icon)} menu-icon"></i>
+        <div class="menu-text">
+          <div class="menu-title">${escapeHtml(m.title)}</div>
+          <div class="menu-subtitle">${escapeHtml(m.sub)}</div>
+        </div>
+      </a>`;
+      }).join("");
+
+      const galleryHtml = state.gallery.map((item, idx) => {
+        const isLastBlurred = idx === 5 && state.blurLast;
+        const itemUrl = resolveItemUrl(item.url);
+        return `
+        <a href="${escapeHtml(itemUrl)}" target="_blank" class="media-item">
+          <img src="${escapeHtml(item.img)}" alt="Gallery ${idx + 1}"${isLastBlurred ? ' style="filter: blur(3px); transform: scale(1.06);"' : ''}>
+          ${isLastBlurred ? `<span class="media-lock-badge"><i class="fa-solid fa-lock"></i> ${state.langPreset === 'id' ? 'Privat' : 'Private'}</span>` : ''}
+        </a>`;
+      }).join("");
+
+      const qaUrl0 = resolveItemUrl(state.qaLinks && state.qaLinks[0]);
+      const qaUrl1 = resolveItemUrl(state.qaLinks && state.qaLinks[1]);
+      const qaUrl2 = resolveItemUrl(state.qaLinks && state.qaLinks[2]);
+
+      return `<!DOCTYPE html>
+<html lang="${state.langPreset}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>${escapeHtml(state.pageTitle)}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --wa-teal: #008069;
+      --wa-green: #25D366;
+      --wa-emerald-light: #e7fce3;
+      --bg-page: #f0f2f5;
+      --bg-card: #ffffff;
+      --text-primary: #111b21;
+      --text-secondary: #54656f;
+      --border-light: #e9edef;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg-card);
+      min-height: 100vh;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      padding-bottom: 92px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .wa-doodle-header {
+      position: relative;
+      height: 230px;
+      background-color: #efeae2;
+      background-image: url('${escapeHtml(state.bgWallpaper)}');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: 1;
+    }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+    }
+    .nav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(4px);
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .nav-right-group { display: flex; align-items: center; gap: 6px; }
+    .profile-sheet {
+      position: relative;
+      background-color: var(--bg-card);
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      margin-top: -36px;
+      padding: 68px 20px 16px;
+      text-align: center;
+      z-index: 2;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.04);
+    }
+    .avatar-stage {
+      position: absolute;
+      top: -66px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 128px;
+      height: 128px;
+      z-index: 20;
+    }
+    .thought-bubble {
+      position: absolute;
+      top: -48px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.3;
+      padding: 9px 18px;
+      border-radius: 22px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      white-space: nowrap;
+      z-index: 25;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+    .thought-bubble::before {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 36px;
+      width: 10px;
+      height: 10px;
+      background: #ffffff;
+      border-radius: 50%;
+    }
+    .thought-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 32px;
+      width: 6px;
+      height: 6px;
+      background: #ffffff;
+      border-radius: 50%;
+    }
+    .avatar-link {
+      display: block;
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      padding: 4px;
+      background: #ffffff;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16), 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    .avatar-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+    .online-indicator {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      width: 22px;
+      height: 22px;
+      background-color: var(--wa-green);
+      border: 3px solid #ffffff;
+      border-radius: 50%;
+    }
+    .profile-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.3px;
+    }
+    .verified-badge { display: inline-flex; align-items: center; width: 23px; height: 23px; flex-shrink: 0; }
+    .verified-badge svg { width: 100%; height: 100%; display: block; }
+    .profile-handle { font-size: 14.5px; color: var(--text-secondary); margin-top: 2px; }
+    .active-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 5px 12px;
+      background-color: var(--wa-emerald-light);
+      color: var(--wa-teal);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .action-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 11px 8px;
+      border-radius: 16px;
+      border: 1px solid var(--border-light);
+      background-color: #ffffff;
+      color: var(--wa-teal);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .action-pill i { font-size: 17px; }
+    .wa-menu-list { padding: 6px 20px; display: flex; flex-direction: column; }
+    .wa-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 14px 4px;
+      text-decoration: none;
+      color: var(--text-primary);
+      border-radius: 12px;
+    }
+    .menu-icon { width: 26px; text-align: center; font-size: 19px; color: var(--text-secondary); flex-shrink: 0; }
+    .menu-text { flex: 1; }
+    .menu-title { font-size: 15.5px; font-weight: 500; color: var(--text-primary); }
+    .menu-subtitle { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+    .media-section { padding: 14px 20px 8px; border-top: 1px solid var(--border-light); margin-top: 6px; }
+    .media-header { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 12px; }
+    .media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .media-item { position: relative; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden; display: block; }
+    .media-item img { width: 100%; height: 100%; object-fit: cover; }
+    .media-lock-badge {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: rgba(17, 27, 33, 0.72);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+    .floating-cta-wrap {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      padding: 12px 16px 18px;
+      background: linear-gradient(to top, #ffffff 82%, rgba(255, 255, 255, 0));
+      z-index: 50;
+    }
+    .btn-wa-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 20px;
+      background-color: var(--wa-green);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+      animation: pulseBtn 2.2s infinite;
+    }
+    @keyframes pulseBtn {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+      70% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="wa-doodle-header">
+      <nav class="header-nav">
+        <a href="${escapeHtml(targetUrl)}" target="_blank" class="nav-btn"><i class="fa-solid fa-arrow-left"></i></a>
+        <div class="nav-right-group">
+          <button type="button" class="nav-btn" onclick="shareProfile()"><i class="fa-solid fa-qrcode"></i></button>
+          <a href="${escapeHtml(targetUrl)}" target="_blank" class="nav-btn"><i class="fa-regular fa-pen-to-square"></i></a>
+        </div>
+      </nav>
+    </header>
+
+    <section class="profile-sheet">
+      <div class="avatar-stage">
+        ${state.bubble.trim() ? `<div class="thought-bubble">${escapeHtml(state.bubble)}</div>` : ''}
+        <a href="${escapeHtml(targetUrl)}" target="_blank" class="avatar-link">
+          <img src="${escapeHtml(state.avatar)}" alt="${escapeHtml(state.name)}" class="avatar-img">
+        </a>
+        ${state.onlineDot ? '<span class="online-indicator"></span>' : ''}
+      </div>
+
+      <h1 class="profile-title-row">
+        <span>${escapeHtml(state.name)}</span>
+        ${verifiedSvg}
+      </h1>
+      <p class="profile-handle">${escapeHtml(state.handle)}</p>
+      <div class="active-pill">
+        <i class="fa-solid fa-circle" style="font-size: 7px;"></i>
+        <span>${escapeHtml(state.distance)}</span>
+      </div>
+
+      <div class="quick-actions">
+        <a href="${escapeHtml(qaUrl0)}" target="_blank" class="action-pill">
+          <i class="fa-regular fa-comment-dots"></i>
+          <span>${escapeHtml(state.qa1Label)}</span>
+        </a>
+        <a href="${escapeHtml(qaUrl1)}" target="_blank" class="action-pill">
+          <i class="fa-solid fa-phone"></i>
+          <span>${escapeHtml(state.qa2Label)}</span>
+        </a>
+        <a href="${escapeHtml(qaUrl2)}" target="_blank" class="action-pill">
+          <i class="fa-solid fa-video"></i>
+          <span>${escapeHtml(state.qa3Label)}</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="wa-menu-list">${menusHtml}
+    </section>
+
+    <section class="media-section">
+      <div class="media-header">
+        <span>${state.langPreset === 'id' ? 'Media, tautan, dan dokumen' : 'Media, links, and docs'}</span>
+        <span style="color: var(--wa-teal);">${state.langPreset === 'id' ? '6 foto' : '6 photos'} <i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i></span>
+      </div>
+      <div class="media-grid">${galleryHtml}
+      </div>
+    </section>
+
+    <div class="floating-cta-wrap">
+      <a href="${escapeHtml(targetUrl)}" target="_blank" class="btn-wa-primary">
+        <i class="fa-brands fa-whatsapp" style="font-size: 20px;"></i>
+        <span>${escapeHtml(state.ctaText)}</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    function shareProfile() {
+      if (navigator.share) {
+        navigator.share({ title: document.title, url: window.location.href });
+      } else {
+        const tempInput = document.createElement('input');
+        tempInput.value = window.location.href;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      }
+    }
+  <\/script>
+</body>
+</html>`;
+    }
+
+    function getPwaIconDataUri(bgColor) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="120" fill="${bgColor}"/><circle cx="256" cy="256" r="150" fill="#25D366"/><path d="M195 262 L238 305 L322 215" fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    /**
+     * Tab & Mobile Android Bottom Navigation
+     */
+    const sectionTitles = {
+      profile: "1. Profil & Status WhatsApp",
+      links: "2. Direct Link & Daftar Menu",
+      gallery: "3. Galeri 6 Foto Direct Link",
+      appearance: "4. Tampilan, PWA & Export HTML"
+    };
+
+    function switchTab(tabName) {
+      ["profile", "links", "gallery", "appearance"].forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle("hidden", t !== tabName);
+        const tabBtn = document.getElementById(`tab-${t}`);
+        if (tabBtn) tabBtn.classList.toggle("active", t === tabName);
+      });
+      const mobileTitle = document.getElementById("mobileSectionTitle");
+      if (mobileTitle && sectionTitles[tabName]) {
+        mobileTitle.textContent = sectionTitles[tabName];
+      }
+    }
+
+    function androidNav(target) {
+      ["profile", "links", "gallery", "appearance", "preview"].forEach(id => {
+        const navEl = document.getElementById(`bnav-${id}`);
+        if (navEl) navEl.classList.toggle("active", id === target);
+      });
+
+      const editor = document.getElementById("editorPane");
+      const preview = document.getElementById("previewPane");
+
+      if (target === "preview") {
+        editor.classList.add("hidden");
+        preview.classList.remove("hidden");
+        preview.classList.add("flex");
+      } else {
+        preview.classList.add("hidden");
+        preview.classList.remove("flex");
+        editor.classList.remove("hidden");
+        switchTab(target);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchMobilePane(pane) {
+      androidNav(pane === "preview" ? "preview" : "profile");
+    }
+
+    /**
+     * Copy, Download & Reset Utilities
+     */
+    function copyGeneratedCode() {
+      const codeArea = document.getElementById("generatedCodeOutput");
+      codeArea.select();
+      codeArea.setSelectionRange(0, 999999);
+      document.execCommand("copy");
+      showToast("Kode HTML lengkap berhasil disalin!");
+    }
+
+    function downloadGeneratedHTML() {
+      const code = document.getElementById("generatedCodeOutput").value;
+      const blob = new Blob([code], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const slug = (state.handle || "biolink-wa").replace(/[^a-zA-Z0-9]/g, "-").replace(/^-+|-+$/g, "") || "biolink-wa";
+      a.href = url;
+      a.download = `${slug}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`File ${slug}.html berhasil diunduh!`);
+    }
+
+    function resetToDefault() {
+      state = JSON.parse(JSON.stringify(defaultState));
+      localStorage.removeItem("wa_biolink_studio_state_v1");
+      syncInputsFromState();
+      renderPreviewAndCode();
+      showToast("Pengaturan dikembalikan ke default.");
+    }
+
+    /**
+     * LocalStorage Persistence & Studio PWA Bootstrapper
+     */
+    const STORAGE_KEY = "wa_biolink_studio_state_v1";
+    let deferredInstallPrompt = null;
+
+    function saveStateToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function loadStateFromStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = Object.assign({}, JSON.parse(JSON.stringify(defaultState)), parsed);
+        }
+      } catch (e) {}
+    }
+
+    function setupStudioPWA() {
+      const studioManifest = {
+        name: "WA Dating Biolink Studio",
+        short_name: "WA Biolink",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#eef2f6",
+        theme_color: "#008069",
+        orientation: "portrait",
+        icons: [
+          { src: getPwaIconDataUri("#008069"), sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+          { src: getPwaIconDataUri("#008069"), sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(studioManifest)], { type: "application/manifest+json" });
+      const manifestLink = document.createElement("link");
+      manifestLink.rel = "manifest";
+      manifestLink.href = URL.createObjectURL(manifestBlob);
+      document.head.appendChild(manifestLink);
+
+      const appleIcon = document.createElement("link");
+      appleIcon.rel = "apple-touch-icon";
+      appleIcon.href = getPwaIconDataUri("#008069");
+      document.head.appendChild(appleIcon);
+
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+        const swScript = `
+          const CACHE_NAME = 'wa-biolink-studio-v1';
+          self.addEventListener('install', (e) => {
+            e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(['./'])).catch(() => {}));
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', (e) => {
+            e.waitUntil(self.clients.claim());
+          });
+          self.addEventListener('fetch', (e) => {
+            e.respondWith(
+              fetch(e.request).then((res) => {
+                const clone = res.clone();
+                caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone)).catch(() => {});
+                return res;
+              }).catch(() => caches.match(e.request))
+            );
+          });
+        `;
+        const swBlob = new Blob([swScript], { type: "application/javascript" });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+      });
+
+      window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        showToast("WA Biolink Studio berhasil diinstal ke layar utama Android!");
+      });
+    }
+
+    async function triggerPwaInstall() {
+      if (!deferredInstallPrompt) {
+        showToast("Buka menu Chrome (⋮) -> 'Install app' / 'Tambahkan ke layar utama'");
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === "accepted") {
+        deferredInstallPrompt = null;
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      toast.classList.remove("opacity-0", "pointer-events-none");
+      toast.classList.add("opacity-100");
+      setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0", "pointer-events-none");
+      }, 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Initialize Studio on Load
+    window.addEventListener("DOMContentLoaded", () => {
+      loadStateFromStorage();
+      setupStudioPWA();
+      syncInputsFromState();
+      renderPreviewAndCode();
+    });
+  </script>
+</body>
+</html>
